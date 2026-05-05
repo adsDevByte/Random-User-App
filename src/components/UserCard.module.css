@@ -1,0 +1,169 @@
+.card {
+  position: relative;
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  animation: fadeUp 0.4s ease both;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+.card:hover {
+  border-color: var(--ac, var(--gold));
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* List variant */
+.cardList {
+  flex-direction: row;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 14px;
+}
+.cardList:hover { transform: translateX(4px) translateY(0); }
+
+/* Accent top bar */
+.topBar {
+  height: 3px;
+  background: var(--ac, var(--gold));
+  margin: 0 -16px 6px;
+  width: calc(100% + 32px);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.card:hover .topBar { opacity: 1; }
+.cardList .topBar { display: none; }
+
+/* Avatar */
+.avatarWrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  align-self: center;
+}
+.avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--line2);
+  transition: border-color 0.2s;
+  display: block;
+}
+.card:hover .avatar { border-color: var(--ac, var(--gold)); }
+
+.avatarFallback {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--bg4);
+  border: 2px solid var(--line2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-hero);
+  font-size: 1.4rem;
+  color: var(--ac, var(--gold));
+  transition: border-color 0.2s;
+}
+.card:hover .avatarFallback { border-color: var(--ac, var(--gold)); }
+
+.genderDot {
+  position: absolute;
+  bottom: 2px; right: 2px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--bg2);
+}
+.genderDot[data-gender='male']   { background: #4a7fb5; }
+.genderDot[data-gender='female'] { background: #b56b8c; }
+
+/* Info */
+.info { flex: 1; min-width: 0; }
+
+.nameRow {
+  display: flex; align-items: baseline;
+  justify-content: space-between; gap: 8px;
+  margin-bottom: 4px;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.2;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.age {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  background: var(--bg4);
+  padding: 2px 7px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.email {
+  font-size: 0.72rem;
+  color: var(--text3);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.location {
+  display: flex; align-items: center; gap: 5px;
+}
+.flagEmoji { font-size: 0.85rem; }
+.locText { font-size: 0.72rem; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nat {
+  font-size: 0.6rem; letter-spacing: 0.1em;
+  color: var(--text3);
+  background: var(--bg3); padding: 1px 6px; border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* List-mode extras */
+.listExtra { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; }
+.listEmail, .listPhone { font-size: 0.7rem; color: var(--text3); }
+.listPhone { color: var(--text3); }
+
+/* Actions */
+.actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.cardList .actions {
+  padding-top: 0; border-top: none;
+  flex-direction: column; gap: 6px; flex-shrink: 0;
+}
+
+.favBtn {
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3); border: 1px solid var(--line2);
+  border-radius: var(--r); color: var(--text3);
+  transition: all 0.15s;
+}
+.favBtn:hover { border-color: var(--gold); color: var(--gold); }
+.favOn { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+.profileBtn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 12px;
+  background: var(--bg3); border: 1px solid var(--line2);
+  border-radius: var(--r);
+  font-size: 0.65rem; letter-spacing: 0.12em;
+  color: var(--text2);
+  transition: all 0.15s;
+}
+.profileBtn:hover {
+  background: var(--ac, var(--gold));
+  border-color: var(--ac, var(--gold));
+  color: var(--bg);
+}

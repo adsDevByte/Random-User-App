@@ -1,0 +1,32 @@
+.nav {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 52px; flex-wrap: wrap;
+}
+
+.pages { display: flex; gap: 4px; }
+
+.page {
+  width: 36px; height: 36px;
+  background: var(--bg2); border: 1px solid var(--line2);
+  border-radius: var(--r); color: var(--text2);
+  font-family: var(--font-mono); font-size: 0.78rem;
+  transition: all 0.12s;
+}
+.page:hover { border-color: var(--gold); color: var(--gold); }
+.pageOn {
+  background: var(--gold); border-color: var(--gold);
+  color: var(--bg); font-weight: 600;
+}
+
+.dots { width: 28px; text-align: center; color: var(--text3); font-size: 0.8rem; }
+
+.arrow {
+  padding: 8px 16px;
+  background: var(--bg2); border: 1px solid var(--line2);
+  border-radius: var(--r); color: var(--text2);
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  transition: all 0.12s;
+}
+.arrow:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.arrow:disabled { opacity: 0.3; cursor: not-allowed; }

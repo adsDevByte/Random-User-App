@@ -1,0 +1,157 @@
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.18s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  width: 100%; max-width: 540px;
+  max-height: 90vh; overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.22s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(18px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Accent bar */
+.acBar {
+  height: 4px;
+  background: var(--ac, var(--gold));
+  width: 100%;
+}
+
+/* Close */
+.closeBtn {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px;
+  background: var(--bg3); border: 1px solid var(--line2);
+  border-radius: var(--r); color: var(--text2);
+  font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.closeBtn:hover { background: var(--bg4); color: var(--text); }
+
+/* Head */
+.head {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.avatarWrap { position: relative; flex-shrink: 0; }
+.avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ac, var(--gold));
+}
+.avatarFb {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--bg4); border: 2px solid var(--ac, var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-hero); font-size: 1.8rem;
+  color: var(--ac, var(--gold));
+}
+.genderPip {
+  position: absolute; bottom: 4px; right: 4px;
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid var(--bg2);
+}
+.genderPip[data-gender='male']   { background: #4a7fb5; }
+.genderPip[data-gender='female'] { background: #b56b8c; }
+
+.headInfo { flex: 1; min-width: 0; }
+.titleRow { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.honorific {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 0.9rem; color: var(--text3);
+}
+.fullName {
+  font-family: var(--font-serif);
+  font-size: 1.7rem; font-weight: 700;
+  color: var(--text); line-height: 1;
+}
+.headMeta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.metaPill {
+  font-size: 0.65rem; letter-spacing: 0.08em; text-transform: capitalize;
+  background: var(--bg4); color: var(--text3);
+  border: 1px solid var(--line2);
+  padding: 2px 9px; border-radius: 20px;
+}
+.address {
+  font-size: 0.72rem; color: var(--text3);
+  line-height: 1.45;
+}
+
+/* Body */
+.body {
+  padding: 20px 22px;
+}
+.sectionTitle {
+  font-size: 0.6rem; letter-spacing: 0.18em;
+  color: var(--text3); margin-bottom: 14px;
+}
+.table { display: flex; flex-direction: column; gap: 0; }
+.row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 16px; padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: none; }
+.rowLabel {
+  font-size: 0.62rem; letter-spacing: 0.12em;
+  color: var(--text3); flex-shrink: 0;
+  text-transform: uppercase;
+}
+.rowValue {
+  font-size: 0.8rem; color: var(--text);
+  text-align: right; word-break: break-word;
+}
+
+.coordRow {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; padding: 10px 0 0;
+  margin-top: 4px;
+}
+.coordLabel { font-size: 0.62rem; letter-spacing: 0.12em; color: var(--text3); }
+.coord {
+  font-size: 0.72rem; color: var(--ac, var(--gold));
+  font-family: var(--font-mono);
+}
+
+/* Footer */
+.foot {
+  display: flex; gap: 10px; padding: 16px 22px;
+  border-top: 1px solid var(--line);
+}
+.favBtn, .mailBtn {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px;
+  border-radius: var(--r);
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  transition: all 0.15s;
+}
+.favBtn {
+  background: var(--bg3); border: 1px solid var(--line2); color: var(--text2);
+}
+.favBtn:hover { border-color: var(--gold); color: var(--gold); }
+.favOn { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.favOn:hover { opacity: 0.85; }
+
+.mailBtn {
+  background: var(--ac, var(--gold));
+  border: 1px solid var(--ac, var(--gold));
+  color: var(--bg); text-decoration: none;
+}
+.mailBtn:hover { opacity: 0.85; }
