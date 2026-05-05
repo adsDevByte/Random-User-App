@@ -1,4 +1,4 @@
-# PERSONA — Random Users UI
+# Random User
 
 A dark brutalist editorial people directory built with React + Vite.
 
